@@ -46,7 +46,7 @@ td .x{border:0;background:none;color:var(--g3);font-size:18px;cursor:pointer;pad
 footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
 @media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr}.sum div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 .gantt{margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.gantt svg{display:block;width:100%;height:auto}
-td input:disabled{background:var(--soft);border-color:var(--line)}td select{min-width:0;width:auto}td small.u{display:block;color:var(--g3);font-size:12px;margin-top:3px;white-space:nowrap}.tw table{min-width:860px}td input{min-width:0}td.q{min-width:84px}.tw table{min-width:0}
+td input:disabled{background:var(--soft);border-color:var(--line)}td select{min-width:0;width:auto}td.d{text-align:left;vertical-align:bottom}td.d small{display:block;color:var(--g3);font-size:12px;margin-bottom:2px;white-space:nowrap}td small.u{display:block;color:var(--g3);font-size:12px;margin-top:3px;white-space:nowrap}.tw table{min-width:860px}td input{min-width:0}td.q{min-width:84px}.tw table{min-width:0}
 .f table{min-width:0;font-size:13px;margin-top:6px;width:auto}.f td,.f th{padding:3px 14px 3px 0;border:0;text-align:left;color:var(--g3)}
 @media (max-width:860px){.sum{grid-template-columns:1fr !important}}
 @media (max-width:860px){.tw table{min-width:820px !important}}
@@ -64,7 +64,7 @@ td input:disabled{background:var(--soft);border-color:var(--line)}td select{min-
   <div class="head"><h1>무게 계산기</h1></div>
   <div class="dimhead"><b>MATERIALS</b><i></i></div>
   <div class="tw"><table>
-    <thead><tr><th>형상</th><th style="text-align:left">재질</th><th>A<small>mm</small></th><th>B<small>mm</small></th><th>t<small>mm</small></th><th>L<small>mm</small></th><th>수량</th><th>kg/m</th><th>개당<small>kg</small></th><th>합계<small>kg</small></th><th></th></tr></thead>
+    <thead><tr><th>형상</th><th style="text-align:left">재질</th><th colspan="4" style="text-align:left">치수<small>mm</small></th><th>수량</th><th>kg/m</th><th>개당<small>kg</small></th><th>합계<small>kg</small></th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
   <button class="add" id="add" type="button">+ 줄 추가</button>
@@ -97,10 +97,11 @@ td input:disabled{background:var(--soft);border-color:var(--line)}td select{min-
   function draw() {
     $('rows').innerHTML = rows.map(function (r, i) {
       var S = C.SHAPES[r.shape] || C.SHAPES.plate;
-      var cell = function (k) { var on = S.use.indexOf(k) >= 0; return '<td><input data-i="' + i + '" data-k="' + k + '" inputmode="decimal" value="' + (on && r[k] != null ? r[k] : '') + '" placeholder="' + (on ? S.lab[k] : '') + '"' + (on ? '' : ' disabled') + ' style="width:' + 68 + 'px"></td>'; };
-      return '<tr><td><select data-i="' + i + '" data-k="shape">' + opt(C.SHAPES, r.shape) + '</select><small class="u">' + S.use.map(function (k) { return (k === 'L' ? 'L' : k === 't' ? 't' : k.toUpperCase()) + ' ' + S.lab[k]; }).join(' · ') + '</small></td>' +
+      var cell = function (k) { var on = S.use.indexOf(k) >= 0; return on ? '<td class="d"><small>' + S.lab[k] + '</small><input data-i="' + i + '" data-k="' + k + '" inputmode="decimal" value="' + (r[k] != null ? r[k] : '') + '" style="width:' + (r.shape === 'profile' && k === 'a' ? 96 : 76) + 'px"></td>' : '<td class="d"></td>'; };
+      var dims = S.use.map(cell).join('') + new Array(5 - S.use.length).join('<td class="d"></td>');
+      return '<tr><td><select data-i="' + i + '" data-k="shape">' + opt(C.SHAPES, r.shape) + '</select></td>' +
         '<td><select data-i="' + i + '" data-k="mat">' + opt(C.MATS, r.mat) + '</select></td>' +
-        cell('a') + cell('b') + cell('t') + cell('L') +
+        dims +
         '<td><input data-i="' + i + '" data-k="qty" inputmode="numeric" value="' + (r.qty == null ? 1 : r.qty) + '" style="width:52px"></td>' +
         '<td class="q" id="m' + i + '">–</td><td class="q" id="e' + i + '">–</td><td class="q" id="s' + i + '">–</td>' +
         '<td><button class="x" data-del="' + i + '" type="button" aria-label="줄 지우기">×</button></td></tr>';

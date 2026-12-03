@@ -20,7 +20,7 @@
     pipe:    { name: '파이프', use: ['a', 't', 'L'], lab: { a: '바깥지름', t: '두께', L: '길이' }, area: function (a, b, t) { return t * 2 < a ? Math.PI / 4 * (a * a - (a - 2 * t) * (a - 2 * t)) : NaN; } },
     sqpipe:  { name: '각파이프', use: ['a', 'b', 't', 'L'], lab: { a: '가로', b: '세로', t: '두께', L: '길이' }, area: function (a, b, t) { return t * 2 < a && t * 2 < b ? a * b - (a - 2 * t) * (b - 2 * t) : NaN; } },
     flat:    { name: '평철', use: ['a', 't', 'L'], lab: { a: '폭', t: '두께', L: '길이' }, area: function (a, b, t) { return a * t; } },
-    profile: { name: 'AL 프로파일', use: ['a', 'L'], lab: { a: '단면적(mm²)', L: '길이' }, area: function (a) { return a; } }
+    profile: { name: 'AL 프로파일', use: ['a', 'L'], lab: { a: '단면적 mm²', L: '길이' }, area: function (a) { return a; } }
   };
   function n(v) { var x = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
 
