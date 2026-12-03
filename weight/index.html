@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무게 계산기 (철판·환봉·파이프·각파이프·프로파일) | MAM TOOLS</title>
+<meta name="description" content="철판·환봉·각봉·파이프·각파이프·평철·알루미늄 프로파일 무게를 재질별 밀도로 kg 계산, 여러 줄 합계. 무료 · 설치 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무게 계산기 | MAM TOOLS">
+<meta property="og:description" content="철판·환봉·파이프·프로파일 kg 계산. 무료 · 설치 없음">
+<meta property="og:url" content="https://delgado8884-dotcom.github.io/mamtools/weight/">
+<link rel="canonical" href="https://delgado8884-dotcom.github.io/mamtools/weight/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30 Q50 4 92 30 Q50 14 8 30 Z' fill='%23E3262F'/%3E%3Cpolygon points='22,92 22,36 29,36 50,62 71,36 78,36 78,92 71,92 71,49 50,75 29,49 29,92' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--red:#E3262F;--g1:#C4C6CA;--g3:#5E6166;--line:#E3E4E6;--soft:#F4F5F6;--en:'Michroma','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--ink)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:inherit}.brand svg{height:20px}.brand span{font-family:var(--en);font-size:9px;letter-spacing:.5em;color:var(--g3)}
+.product{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--g3);text-transform:uppercase}
+.head{padding:40px 0 24px}h1{margin:0;font-size:30px}
+.dimhead{display:flex;align-items:center;gap:12px;margin:0 0 16px}.dimhead b{font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.3em;color:var(--g3)}
+.dimhead i{flex:1;height:9px;border-left:1px solid #8A8D93;border-right:1px solid #8A8D93;position:relative}.dimhead i::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--g1)}
+.cond{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.cond label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.box{display:flex;align-items:center;border:1px solid var(--g1);border-radius:4px;background:#fff;width:180px}.box:focus-within{border-color:var(--ink)}
+.box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 12px}.box span{padding:0 12px 0 4px;color:var(--g3);font-size:14px}
+.tw{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th{font-weight:500;text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}th small{display:block;color:var(--g3);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+td input,td select{font:inherit;font-size:15px;width:100%;min-width:56px;padding:7px 8px;border:1px solid var(--g1);border-radius:4px;text-align:right;background:#fff}
+td select{text-align:left}td input:focus,td select:focus{outline:0;border-color:var(--ink)}
+td.q{font-family:var(--en);font-size:15px;white-space:nowrap;min-width:110px}
+td .x{border:0;background:none;color:var(--g3);font-size:18px;cursor:pointer;padding:4px 8px}td .x:hover{color:var(--red)}
+.add{margin:12px 0 0;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}
+.add:hover{background:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.sum div{padding:18px 0}.sum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sum dt{font-size:13px;color:var(--g3)}.sum dd{margin:6px 0 0;font-family:var(--en);font-size:30px;white-space:nowrap}.sum dd small{font-family:var(--kr);font-size:14px;color:var(--g3);margin-left:4px}
+.f{margin-top:24px;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:13px;color:var(--g3)}.f b{color:var(--ink);font-weight:500}.f ul{margin:6px 0 0;padding-left:18px}
+.next{margin:22px 0 0;font-size:14px}.next b{font-weight:700}
+footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr}.sum div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.gantt{margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.gantt svg{display:block;width:100%;height:auto}
+td input:disabled{background:var(--soft);border-color:var(--line)}td select{min-width:0;width:auto}td small.u{display:block;color:var(--g3);font-size:12px;margin-top:3px;white-space:nowrap}.tw table{min-width:860px}td input{min-width:0}td.q{min-width:84px}.tw table{min-width:0}
+.f table{min-width:0;font-size:13px;margin-top:6px;width:auto}.f td,.f th{padding:3px 14px 3px 0;border:0;text-align:left;color:var(--g3)}
+@media (max-width:860px){.sum{grid-template-columns:1fr !important}}
+@media (max-width:860px){.tw table{min-width:820px !important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="MAM TOOLS"><svg viewBox="0 0 204 40" aria-hidden="true">
+    <polygon points="0,40 0,0 6,0 28,24 50,0 56,0 56,40 50,40 50,11 28,35 6,11 6,40" fill="#0B0B0C"/>
+    <polygon points="74,40 98,0 106,0 130,40 122,40 102,8 82,40" fill="#E3262F"/>
+    <polygon points="148,40 148,0 154,0 176,24 198,0 204,0 204,40 198,40 198,11 176,35 154,11 154,40" fill="#0B0B0C"/></svg><span>TOOLS</span></a>
+  <div class="product">Material Weight</div>
+</div></header>
+<main class="wrap">
+  <div class="head"><h1>무게 계산기</h1></div>
+  <div class="dimhead"><b>MATERIALS</b><i></i></div>
+  <div class="tw"><table>
+    <thead><tr><th>형상</th><th style="text-align:left">재질</th><th>A<small>mm</small></th><th>B<small>mm</small></th><th>t<small>mm</small></th><th>L<small>mm</small></th><th>수량</th><th>kg/m</th><th>개당<small>kg</small></th><th>합계<small>kg</small></th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="add" id="add" type="button">+ 줄 추가</button>
+  <dl class="sum">
+    <div><dt>합계</dt><dd id="tot">–<small>kg</small></dd></div>
+    <div><dt>줄 수</dt><dd id="cnt">–<small>줄</small></dd></div>
+    <div><dt>수량 합</dt><dd id="qs">–<small>개</small></dd></div>
+  </dl>
+  <div class="f"><b>계산식</b><ul>
+    <li>무게(kg) = 단면적(mm²) × 길이(mm) × 밀도(g/cm³) ÷ 10⁶</li>
+    <li>철판 = 가로 × 두께 × 세로 · 환봉 = π/4 × 지름² · 각봉 = 한 변² · 평철 = 폭 × 두께</li>
+    <li>파이프 = π/4 × (바깥지름² − 안지름²) · 각파이프 = 가로 × 세로 − (가로 − 2t)(세로 − 2t), 모서리 R 무시</li>
+    <li>알루미늄 프로파일 = 제조사 카탈로그 단면적(mm²)</li>
+  </ul><b style="display:block;margin-top:10px">밀도</b><table id="mt"></table></div>
+</main>
+<footer><div class="wrap">
+  <a href="../">MAM TOOLS 무료 계산기</a> · <a href="../takt/">사이클 타임·택타임 계산기</a> · <a href="../air/">공기 소비량 계산기</a> · <a href="../cylinder/">실린더 간편 선정기</a> · <a href="../fit/">끼워맞춤 공차 계산기</a> · <a href="https://mam-tools.com/">MAM 파츠 라이브러리</a>
+  <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
+</div></footer>
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'mamWeightRows', C = WeightCalc;
+  var DEF = [{ shape: 'plate', mat: 'ss400', a: 300, t: 10, L: 200, qty: 2 }, { shape: 'round', mat: 'sts304', a: 30, L: 150, qty: 4 }, { shape: 'sqpipe', mat: 'ss400', a: 50, b: 50, t: 2.3, L: 1200, qty: 4 }, { shape: 'profile', mat: 'al6063', a: 160, L: 600, qty: 2 }];
+  var rows; try { rows = JSON.parse(localStorage.getItem(KEY)) || DEF; } catch (e) { rows = DEF; }
+  var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  var opt = function (o, cur) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + o[k].name + '</option>'; }).join(''); };
+  $('mt').innerHTML = Object.keys(C.MATS).map(function (k) { var m = C.MATS[k]; return '<tr><td>' + m.name + '</td><td>' + m.rho.toFixed(2) + ' g/cm³</td><td>' + m.src + '</td></tr>'; }).join('');
+  function draw() {
+    $('rows').innerHTML = rows.map(function (r, i) {
+      var S = C.SHAPES[r.shape] || C.SHAPES.plate;
+      var cell = function (k) { var on = S.use.indexOf(k) >= 0; return '<td><input data-i="' + i + '" data-k="' + k + '" inputmode="decimal" value="' + (on && r[k] != null ? r[k] : '') + '" placeholder="' + (on ? S.lab[k] : '') + '"' + (on ? '' : ' disabled') + ' style="width:' + 68 + 'px"></td>'; };
+      return '<tr><td><select data-i="' + i + '" data-k="shape">' + opt(C.SHAPES, r.shape) + '</select><small class="u">' + S.use.map(function (k) { return (k === 'L' ? 'L' : k === 't' ? 't' : k.toUpperCase()) + ' ' + S.lab[k]; }).join(' · ') + '</small></td>' +
+        '<td><select data-i="' + i + '" data-k="mat">' + opt(C.MATS, r.mat) + '</select></td>' +
+        cell('a') + cell('b') + cell('t') + cell('L') +
+        '<td><input data-i="' + i + '" data-k="qty" inputmode="numeric" value="' + (r.qty == null ? 1 : r.qty) + '" style="width:52px"></td>' +
+        '<td class="q" id="m' + i + '">–</td><td class="q" id="e' + i + '">–</td><td class="q" id="s' + i + '">–</td>' +
+        '<td><button class="x" data-del="' + i + '" type="button" aria-label="줄 지우기">×</button></td></tr>';
+    }).join('');
+    calc();
+  }
+  function calc() {
+    var R = C.compute(rows), q = 0;
+    R.rows.forEach(function (x, i) {
+      $('m' + i).textContent = x.err ? '–' : fmt(x.kgm, 3); $('e' + i).textContent = x.err ? '–' : fmt(x.each, 3); $('s' + i).textContent = x.err ? '–' : fmt(x.sum, 2);
+      if (!x.err) q += x.qty;
+    });
+    $('tot').firstChild.nodeValue = fmt(R.total, 2); $('cnt').firstChild.nodeValue = rows.length; $('qs').firstChild.nodeValue = q.toLocaleString('ko-KR');
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {}
+  }
+  document.addEventListener('input', function (e) { var t = e.target; if (t.dataset.k && t.tagName === 'INPUT') { rows[+t.dataset.i][t.dataset.k] = t.value; calc(); } });
+  document.addEventListener('change', function (e) { var t = e.target; if (t.tagName === 'SELECT') { rows[+t.dataset.i][t.dataset.k] = t.value; draw(); } });
+  document.addEventListener('click', function (e) { var d = e.target.dataset && e.target.dataset.del; if (d != null) { rows.splice(+d, 1); if (!rows.length) rows.push({ shape: 'plate', mat: 'ss400', qty: 1 }); draw(); } });
+  $('add').addEventListener('click', function () { var l = rows[rows.length - 1] || {}; rows.push({ shape: l.shape || 'plate', mat: l.mat || 'ss400', qty: 1 }); draw(); });
+  draw();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c10ba9facabe41cf8819553090c0058b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

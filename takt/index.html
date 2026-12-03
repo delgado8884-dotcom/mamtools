@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이클 타임·택타임 계산기 (간트) | MAM TOOLS</title>
+<meta name="description" content="하루 가동 시간·목표 생산량으로 택타임, 동작별 시간으로 사이클 타임과 여유·부족, 하루 가능 수량과 간트까지. 무료 · 설치 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사이클 타임·택타임 계산기 | MAM TOOLS">
+<meta property="og:description" content="택타임·사이클 타임·여유/부족·간트. 무료 · 설치 없음">
+<meta property="og:url" content="https://delgado8884-dotcom.github.io/mamtools/takt/">
+<link rel="canonical" href="https://delgado8884-dotcom.github.io/mamtools/takt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30 Q50 4 92 30 Q50 14 8 30 Z' fill='%23E3262F'/%3E%3Cpolygon points='22,92 22,36 29,36 50,62 71,36 78,36 78,92 71,92 71,49 50,75 29,49 29,92' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--red:#E3262F;--g1:#C4C6CA;--g3:#5E6166;--line:#E3E4E6;--soft:#F4F5F6;--en:'Michroma','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--ink)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:inherit}.brand svg{height:20px}.brand span{font-family:var(--en);font-size:9px;letter-spacing:.5em;color:var(--g3)}
+.product{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--g3);text-transform:uppercase}
+.head{padding:40px 0 24px}h1{margin:0;font-size:30px}
+.dimhead{display:flex;align-items:center;gap:12px;margin:0 0 16px}.dimhead b{font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.3em;color:var(--g3)}
+.dimhead i{flex:1;height:9px;border-left:1px solid #8A8D93;border-right:1px solid #8A8D93;position:relative}.dimhead i::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--g1)}
+.cond{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.cond label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.box{display:flex;align-items:center;border:1px solid var(--g1);border-radius:4px;background:#fff;width:180px}.box:focus-within{border-color:var(--ink)}
+.box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 12px}.box span{padding:0 12px 0 4px;color:var(--g3);font-size:14px}
+.tw{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th{font-weight:500;text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}th small{display:block;color:var(--g3);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+td input,td select{font:inherit;font-size:15px;width:100%;min-width:56px;padding:7px 8px;border:1px solid var(--g1);border-radius:4px;text-align:right;background:#fff}
+td select{text-align:left}td input:focus,td select:focus{outline:0;border-color:var(--ink)}
+td.q{font-family:var(--en);font-size:15px;white-space:nowrap;min-width:110px}
+td .x{border:0;background:none;color:var(--g3);font-size:18px;cursor:pointer;padding:4px 8px}td .x:hover{color:var(--red)}
+.add{margin:12px 0 0;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}
+.add:hover{background:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.sum div{padding:18px 0}.sum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sum dt{font-size:13px;color:var(--g3)}.sum dd{margin:6px 0 0;font-family:var(--en);font-size:30px;white-space:nowrap}.sum dd small{font-family:var(--kr);font-size:14px;color:var(--g3);margin-left:4px}
+.f{margin-top:24px;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:13px;color:var(--g3)}.f b{color:var(--ink);font-weight:500}.f ul{margin:6px 0 0;padding-left:18px}
+.next{margin:22px 0 0;font-size:14px}.next b{font-weight:700}
+footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr}.sum div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.gantt{margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.gantt svg{display:block;width:100%;height:auto}
+.sum dd.bad{color:var(--red)}td input.nm{text-align:left;width:220px}
+@media (max-width:860px){.sum{grid-template-columns:1fr !important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="MAM TOOLS"><svg viewBox="0 0 204 40" aria-hidden="true">
+    <polygon points="0,40 0,0 6,0 28,24 50,0 56,0 56,40 50,40 50,11 28,35 6,11 6,40" fill="#0B0B0C"/>
+    <polygon points="74,40 98,0 106,0 130,40 122,40 102,8 82,40" fill="#E3262F"/>
+    <polygon points="148,40 148,0 154,0 176,24 198,0 204,0 204,40 198,40 198,11 176,35 154,11 154,40" fill="#0B0B0C"/></svg><span>TOOLS</span></a>
+  <div class="product">Cycle · Takt Time</div>
+</div></header>
+<main class="wrap">
+  <div class="head"><h1>사이클 타임·택타임 계산기</h1></div>
+  <div class="dimhead"><b>CONDITION</b><i></i></div>
+  <div class="cond">
+    <div><label for="H">하루 가동 시간</label><div class="box"><input id="H" inputmode="decimal" value="8"><span>h</span></div></div>
+    <div><label for="B">휴식·정지</label><div class="box"><input id="B" inputmode="decimal" value="60"><span>min</span></div></div>
+    <div><label for="Q">목표 생산량</label><div class="box"><input id="Q" inputmode="decimal" value="1500"><span>개/일</span></div></div>
+  </div>
+  <div class="dimhead"><b>MOTIONS · 5줄까지</b><i></i></div>
+  <div class="tw"><table style="min-width:640px">
+    <thead><tr><th>동작</th><th>시간<small>s</small></th><th style="text-align:left">시작</th><th>시작<small>s</small></th><th>끝<small>s</small></th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="add" id="add" type="button">+ 동작 추가</button>
+  <dl class="sum" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div><dt>택타임</dt><dd id="tt">–<small>s</small></dd></div>
+    <div><dt>사이클 타임</dt><dd id="ct">–<small>s</small></dd></div>
+    <div><dt id="mgL">여유</dt><dd id="mg">–<small>s</small></dd></div>
+    <div><dt>하루 가능 수량</dt><dd id="pd">–<small>개</small></dd></div>
+  </dl>
+  <figure class="gantt"><svg id="g" viewBox="0 0 1000 240" role="img" aria-label="간트"></svg></figure>
+  <div class="f"><b>계산식</b><ul>
+    <li>택타임 = (하루 가동 시간 − 휴식·정지) ÷ 목표 생산량</li>
+    <li>사이클 타임 = 한 개를 만드는 동안 마지막 동작이 끝나는 시각</li>
+    <li>여유 = 택타임 − 사이클 타임 (0보다 작으면 부족)</li>
+    <li>하루 가능 수량 = (하루 가동 시간 − 휴식·정지) ÷ 사이클 타임</li>
+    <li>시작 "앞 동작 뒤" = 지금까지 동작이 모두 끝난 뒤, "앞 동작과 같이" = 바로 위 동작과 같은 시각</li>
+  </ul></div>
+  <p class="next">장치 등록부터 동작 순서·간트·위치 선도까지 → <b>MAM 택타임</b> (출시 준비 중)</p>
+</main>
+<footer><div class="wrap">
+  <a href="../">MAM TOOLS 무료 계산기</a> · <a href="../air/">공기 소비량 계산기</a> · <a href="../cylinder/">실린더 간편 선정기</a> · <a href="../fit/">끼워맞춤 공차 계산기</a> · <a href="https://mam-tools.com/">MAM 파츠 라이브러리</a>
+  <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
+</div></footer>
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'mamTaktRows', MAX = 5;
+  var DEF = [{ name: '공급', t: 3 }, { name: '클램프', t: 1 }, { name: '가공', t: 8 }, { name: '측정', t: 2, with: true }, { name: '배출', t: 3 }];
+  var rows; try { rows = JSON.parse(localStorage.getItem(KEY)) || DEF; } catch (e) { rows = DEF; }
+  var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  function draw() {
+    $('rows').innerHTML = rows.map(function (r, i) {
+      return '<tr><td><input class="nm" data-i="' + i + '" data-k="name" value="' + String(r.name || '').replace(/"/g, '&quot;') + '"></td>' +
+        '<td><input data-i="' + i + '" data-k="t" inputmode="decimal" value="' + (r.t == null ? '' : r.t) + '" style="width:80px"></td>' +
+        '<td style="text-align:left">' + (i === 0 ? '<span style="color:var(--g3)">처음</span>' : '<select data-i="' + i + '" data-k="with"><option value=""' + (r.with ? '' : ' selected') + '>앞 동작 뒤</option><option value="1"' + (r.with ? ' selected' : '') + '>앞 동작과 같이</option></select>') + '</td>' +
+        '<td id="s' + i + '">–</td><td id="e' + i + '">–</td><td><button class="x" data-del="' + i + '" type="button" aria-label="줄 지우기">×</button></td></tr>';
+    }).join('');
+    $('add').disabled = rows.length >= MAX; $('add').style.display = rows.length >= MAX ? 'none' : '';
+    calc();
+  }
+  function calc() {
+    var R = TaktCalc.compute({ hours: $('H').value, breakMin: $('B').value, target: $('Q').value, ops: rows });
+    R.ops.forEach(function (o, i) { $('s' + i).textContent = fmt(o.start, 1); $('e' + i).textContent = fmt(o.end, 1); });
+    $('tt').firstChild.nodeValue = fmt(R.takt, 1); $('ct').firstChild.nodeValue = fmt(R.ct, 1);
+    var bad = R.margin < 0; $('mgL').textContent = bad ? '부족' : '여유';
+    $('mg').firstChild.nodeValue = fmt(Math.abs(R.margin), 1); $('mg').className = bad ? 'bad' : '';
+    $('pd').firstChild.nodeValue = isFinite(R.perDay) ? R.perDay.toLocaleString('ko-KR') : '–';
+    gantt(R);
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {}
+  }
+  function gantt(R) {
+    var W = 1000, L = 150, top = 20, rh = 34, H = top + rh * Math.max(1, R.ops.length) + 40;
+    var span = Math.max(R.ct, isFinite(R.takt) ? R.takt : 0) || 1, x = function (t) { return L + (W - L - 20) * t / span; };
+    var s = '';
+    var step = [0.5, 1, 2, 5, 10, 20, 30, 60, 120, 300, 600].find(function (k) { return span / k <= 10; }) || 1200;
+    for (var t = 0; t <= span + 1e-9; t += step) s += '<line x1="' + x(t) + '" y1="' + top + '" x2="' + x(t) + '" y2="' + (H - 30) + '" stroke="#E3E4E6"/><text x="' + x(t) + '" y="' + (H - 12) + '" font-size="13" fill="#5E6166" text-anchor="middle">' + +t.toFixed(1) + '</text>';
+    R.ops.forEach(function (o, i) {
+      var y = top + i * rh;
+      s += '<text x="' + (L - 10) + '" y="' + (y + 22) + '" font-size="14" text-anchor="end" fill="#0B0B0C">' + String(o.name || ('동작 ' + (i + 1))).replace(/</g, '&lt;') + '</text>';
+      s += '<rect x="' + x(o.start) + '" y="' + (y + 6) + '" width="' + Math.max(1, x(o.end) - x(o.start)) + '" height="22" fill="#0B0B0C"/>';
+    });
+    if (isFinite(R.takt)) s += '<line x1="' + x(R.takt) + '" y1="' + (top - 8) + '" x2="' + x(R.takt) + '" y2="' + (H - 30) + '" stroke="#E3262F" stroke-width="2" stroke-dasharray="6 4"/><text x="' + x(R.takt) + '" y="' + (top - 10) + '" font-size="13" fill="#E3262F" text-anchor="' + (x(R.takt) > W - 120 ? 'end' : 'middle') + '">택타임 ' + fmt(R.takt, 1) + ' s</text>';
+    $('g').setAttribute('viewBox', '0 -12 ' + W + ' ' + (H + 12)); $('g').innerHTML = s;
+  }
+  document.addEventListener('input', function (e) { var t = e.target; if (/^[HBQ]$/.test(t.id)) return calc(); if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; calc(); } });
+  document.addEventListener('change', function (e) { var t = e.target; if (t.dataset.k === 'with') { rows[+t.dataset.i].with = !!t.value; calc(); } });
+  document.addEventListener('click', function (e) { var d = e.target.dataset && e.target.dataset.del; if (d != null) { rows.splice(+d, 1); if (!rows.length) rows.push({ name: '', t: 1 }); draw(); } });
+  $('add').addEventListener('click', function () { if (rows.length < MAX) { rows.push({ name: '', t: 1 }); draw(); } });
+  draw();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c10ba9facabe41cf8819553090c0058b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
