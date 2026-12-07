@@ -45,6 +45,17 @@ td .x{border:0;background:none;color:var(--g3);font-size:18px;cursor:pointer;pad
 .next{margin:22px 0 0;font-size:14px}.next b{font-weight:700}
 footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
 @media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr}.sum div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media print{@page{margin:12mm}
+  .add,.pdf,td .x,.bn,footer{display:none !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}
+  .wrap{padding:0;max-width:none}.head{padding:8px 0 12px}
+  .tw{overflow:visible}.tw table,table{min-width:0 !important}
+  td input,td select{border:0 !important;background:none !important;padding:2px 0;appearance:none;-webkit-appearance:none}
+  td input:disabled{display:none}
+  .sum{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.sum div{padding:10px 0 !important}.sum div+div{padding-left:14px !important;border-left:1px solid var(--line) !important;border-top:0 !important}.sum dd{font-size:22px}
+  .sum,.gantt,.f,tr{break-inside:avoid}.head{padding:0 0 8px}h1{font-size:22px}.f{margin-top:12px}td{padding:3px 6px}.gantt{margin-top:10px;padding:4px 0}.cond{margin-bottom:10px}.dimhead{margin-bottom:8px}
+}
+.pdf{margin-left:8px}
 </style>
 </head>
 <body>
@@ -67,7 +78,7 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
     <thead><tr><th>종류</th><th>보어<small>mm</small></th><th>스트로크<small>mm</small></th><th>로드<small>mm · 모르면 비움</small></th><th>왕복<small>회/분</small></th><th>수량<small>개</small></th><th>튜브 바깥지름<small>mm</small></th><th>튜브 길이<small>m · 밸브~실린더</small></th><th>소비량<small>L/min (ANR)</small></th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <button class="add" id="add" type="button">+ 실린더 추가</button>
+  <button class="add" id="add" type="button">+ 실린더 추가</button><button class="add pdf" id="pdf" type="button">인쇄 · PDF</button>
   <dl class="sum">
     <div><dt>소비량 합계</dt><dd id="sum">–<small>L/min (ANR)</small></dd></div>
     <div><dt>필요 공급량 (× 여유율)</dt><dd id="need">–<small>L/min (ANR)</small></dd></div>
@@ -89,6 +100,7 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
   <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
 </div></footer>
 <script src="calc.js"></script>
+<script>document.getElementById('pdf').addEventListener('click', function () { window.print(); });</script>
 <script>
 (function () {
   'use strict';

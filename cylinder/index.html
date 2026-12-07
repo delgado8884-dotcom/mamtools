@@ -142,6 +142,8 @@ footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em}
   .head{padding:16px 0 12px}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   figure,.nums{break-inside:avoid}
+  .bn,footer{display:none !important}
+  body{zoom:.9}
 }
 </style>
 </head>
@@ -218,6 +220,7 @@ footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em}
         <div class="actions">
           <button type="submit" class="btn-primary">선정하기</button>
           <button type="button" class="btn-line" id="save">결과 저장</button>
+          <button type="button" class="btn-line" id="print">인쇄 · PDF</button>
         </div>
       </form>
     </section>
@@ -680,6 +683,7 @@ footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em}
     res.focus({ preventScroll: true });
   });
   $('save').addEventListener('click', saveImage);
+  $('print').addEventListener('click', function () { window.print(); });
   var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(render, 120); });
   render();
 
