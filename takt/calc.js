@@ -30,6 +30,16 @@
     return { takt: T, ct: C.ct, ops: C.ops, margin: T - C.ct, perDay: C.ct > 0 && avail > 0 ? Math.floor(avail / C.ct) : NaN };
   }
 
-  var api = { compute: compute, takt: takt, cycle: cycle };
+  // 자동 채움: 지금 시간들의 비율을 그대로 두고, 사이클 타임 = 택타임 × 가동률 이 되도록 늘이거나 줄임 (0.1 s 단위)
+  function autoFill(ops, taktSec, util) {
+    var u = n(util); if (!(u > 0 && u <= 1)) u = 0.85;
+    var base = ops.map(function (o) { var t = n(o.t); return { name: o.name, with: o.with, t: t > 0 ? t : 1 }; });
+    var ct0 = cycle(base).ct;
+    if (!(taktSec > 0) || !(ct0 > 0)) return ops.map(function (o) { return o.t; });
+    var k = taktSec * u / ct0;
+    return base.map(function (o) { return Math.max(0.1, Math.round(o.t * k * 10) / 10); });
+  }
+
+  var api = { compute: compute, takt: takt, cycle: cycle, autoFill: autoFill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TaktCalc = api;
 })(this);

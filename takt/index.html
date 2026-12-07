@@ -59,6 +59,7 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
   .sum,.gantt,.f,tr{break-inside:avoid}.head{padding:0 0 8px}h1{font-size:22px}.f{margin-top:12px}td{padding:3px 6px}.gantt{margin-top:10px;padding:4px 0}.cond{margin-bottom:10px}.dimhead{margin-bottom:8px}
 }
 .pdf{margin-left:8px}
+td input.au{background:var(--soft)}.add.on{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -76,13 +77,14 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
     <div><label for="H">하루 가동 시간</label><div class="box"><input id="H" inputmode="decimal" value="8"><span>h</span></div></div>
     <div><label for="B">휴식·정지</label><div class="box"><input id="B" inputmode="decimal" value="60"><span>min</span></div></div>
     <div><label for="Q">목표 생산량</label><div class="box"><input id="Q" inputmode="decimal" value="1500"><span>개/일</span></div></div>
+    <div><label for="U">가동률</label><div class="box"><input id="U" inputmode="decimal" value="85"><span>%</span></div></div>
   </div>
   <div class="dimhead"><b>MOTIONS · 5줄까지</b><i></i></div>
   <div class="tw"><table style="min-width:640px">
     <thead><tr><th>동작</th><th>시간<small>s</small></th><th style="text-align:left">시작</th><th>시작<small>s</small></th><th>끝<small>s</small></th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <button class="add" id="add" type="button">+ 동작 추가</button><button class="add pdf" id="pdf" type="button">인쇄 · PDF</button>
+  <button class="add" id="add" type="button">+ 동작 추가</button><button class="add pdf" id="auto" type="button">자동 채움</button><button class="add pdf" id="pdf" type="button">인쇄 · PDF</button>
   <dl class="sum" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div><dt>택타임</dt><dd id="tt">–<small>s</small></dd></div>
     <div><dt>사이클 타임</dt><dd id="ct">–<small>s</small></dd></div>
@@ -95,6 +97,7 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
     <li>사이클 타임 = 한 개를 만드는 동안 마지막 동작이 끝나는 시각</li>
     <li>여유 = 택타임 − 사이클 타임 (0보다 작으면 부족)</li>
     <li>하루 가능 수량 = (하루 가동 시간 − 휴식·정지) ÷ 사이클 타임</li>
+    <li>자동 채움 = 사이클 타임이 택타임 × 가동률이 되도록 동작 시간을 지금 비율대로 늘이거나 줄임 (0.1 s 단위)</li>
     <li>시작 "앞 동작 뒤" = 지금까지 동작이 모두 끝난 뒤, "앞 동작과 같이" = 바로 위 동작과 같은 시각</li>
   </ul></div>
   <p class="next">장치 등록부터 동작 순서·간트·위치 선도까지 → <b>MAM 택타임</b> (출시 준비 중)</p>
@@ -113,6 +116,9 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
   var $ = function (id) { return document.getElementById(id); }, KEY = 'mamTaktRows', MAX = 5;
   var DEF = [{ name: '공급', t: 3 }, { name: '클램프', t: 1 }, { name: '가공', t: 8 }, { name: '측정', t: 2, with: true }, { name: '배출', t: 3 }];
   var rows; try { rows = JSON.parse(localStorage.getItem(KEY)) || DEF; } catch (e) { rows = DEF; }
+  var auto = localStorage.getItem('mamTaktAuto') !== '0';
+  function fill() { if (!auto) return; var T = TaktCalc.takt($('H').value, $('B').value, $('Q').value), a = TaktCalc.autoFill(rows, T, (+$('U').value || 85) / 100); if (!isFinite(T)) return; rows.forEach(function (r, i) { r.t = a[i]; var el = document.querySelector('input[data-k="t"][data-i="' + i + '"]'); if (el) el.value = a[i]; }); }
+  function mark() { document.querySelectorAll('input[data-k="t"]').forEach(function (el) { el.classList.toggle('au', auto); }); $('auto').classList.toggle('on', auto); try { localStorage.setItem('mamTaktAuto', auto ? '1' : '0'); } catch (e) {} }
   var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
   function draw() {
     $('rows').innerHTML = rows.map(function (r, i) {
@@ -122,7 +128,7 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
         '<td id="s' + i + '">–</td><td id="e' + i + '">–</td><td><button class="x" data-del="' + i + '" type="button" aria-label="줄 지우기">×</button></td></tr>';
     }).join('');
     $('add').disabled = rows.length >= MAX; $('add').style.display = rows.length >= MAX ? 'none' : '';
-    calc();
+    fill(); mark(); calc();
   }
   function calc() {
     var R = TaktCalc.compute({ hours: $('H').value, breakMin: $('B').value, target: $('Q').value, ops: rows });
@@ -148,10 +154,11 @@ footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-
     if (isFinite(R.takt)) s += '<line x1="' + x(R.takt) + '" y1="' + (top - 8) + '" x2="' + x(R.takt) + '" y2="' + (H - 30) + '" stroke="#E3262F" stroke-width="2" stroke-dasharray="6 4"/><text x="' + x(R.takt) + '" y="' + (top - 10) + '" font-size="13" fill="#E3262F" text-anchor="' + (x(R.takt) > W - 120 ? 'end' : 'middle') + '">택타임 ' + fmt(R.takt, 1) + ' s</text>';
     $('g').setAttribute('viewBox', '0 -12 ' + W + ' ' + (H + 12)); $('g').innerHTML = s;
   }
-  document.addEventListener('input', function (e) { var t = e.target; if (/^[HBQ]$/.test(t.id)) return calc(); if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; calc(); } });
-  document.addEventListener('change', function (e) { var t = e.target; if (t.dataset.k === 'with') { rows[+t.dataset.i].with = !!t.value; calc(); } });
+  document.addEventListener('input', function (e) { var t = e.target; if (/^[HBQU]$/.test(t.id)) { fill(); return calc(); } if (t.dataset.k) { rows[+t.dataset.i][t.dataset.k] = t.value; if (t.dataset.k === 't' && auto) { auto = false; mark(); } calc(); } });
+  document.addEventListener('change', function (e) { var t = e.target; if (t.dataset.k === 'with') { rows[+t.dataset.i].with = !!t.value; fill(); calc(); } });
   document.addEventListener('click', function (e) { var d = e.target.dataset && e.target.dataset.del; if (d != null) { rows.splice(+d, 1); if (!rows.length) rows.push({ name: '', t: 1 }); draw(); } });
   $('add').addEventListener('click', function () { if (rows.length < MAX) { rows.push({ name: '', t: 1 }); draw(); } });
+  $('auto').addEventListener('click', function () { auto = true; fill(); mark(); calc(); });
   draw();
 })();
 </script>
