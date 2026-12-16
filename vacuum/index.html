@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진공 패드 흡착력 계산기 (패드 지름·개수 고르기) | MAM TOOLS</title>
+<meta name="description" content="공작물 무게, 패드 개수, 진공 압력, 드는 방향으로 진공 패드 1개당 필요한 흡착력과 최소 패드 지름을 계산합니다. 패드 지름별 흡착력 표 포함. 무료 · 설치 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="진공 패드 흡착력 계산기 | MAM TOOLS">
+<meta property="og:description" content="무게·패드 수·진공 압력으로 필요한 패드 지름. 지름별 흡착력 표. 무료 · 설치 없음">
+<meta property="og:url" content="https://mam-tools.com/calc/vacuum/">
+<link rel="canonical" href="https://mam-tools.com/calc/vacuum/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30 Q50 4 92 30 Q50 14 8 30 Z' fill='%23E3262F'/%3E%3Cpolygon points='22,92 22,36 29,36 50,62 71,36 78,36 78,92 71,92 71,49 50,75 29,49 29,92' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--red:#E3262F;--g1:#C4C6CA;--g3:#5E6166;--line:#E3E4E6;--soft:#F4F5F6;--en:'Michroma','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--ink)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:inherit}.brand svg{height:20px}.brand span{font-family:var(--en);font-size:9px;letter-spacing:.5em;color:var(--g3)}
+.product{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--g3);text-transform:uppercase}
+.head{padding:40px 0 24px}h1{margin:0;font-size:30px}.head p{margin:8px 0 0;color:var(--g3)}
+.dimhead{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.dimhead b{font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.3em;color:var(--g3)}
+.dimhead i{flex:1;height:9px;border-left:1px solid #8A8D93;border-right:1px solid #8A8D93;position:relative}.dimhead i::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--g1)}
+.cond{display:flex;gap:16px 20px;flex-wrap:wrap;margin-bottom:26px;align-items:flex-end}
+.cond label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}.cond .hid{display:none}
+.box{display:flex;align-items:center;border:1px solid var(--g1);border-radius:4px;background:#fff;width:150px}.box:focus-within{border-color:var(--ink)}
+.box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 12px}.box span{padding:0 12px 0 4px;color:var(--g3);font-size:14px;white-space:nowrap}
+.cond select{font:inherit;font-size:15px;padding:11px 10px;border:1px solid var(--g1);border-radius:4px;background:#fff;min-width:150px}.cond select:focus{outline:0;border-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:46px}.chk input{width:18px;height:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.sum div{padding:18px 0}.sum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sum dt{font-size:13px;color:var(--g3)}.sum dd{margin:6px 0 0;font-family:var(--en);font-size:26px;white-space:nowrap}.sum dd small{font-family:var(--kr);font-size:14px;color:var(--g3);margin-left:4px}
+.msg{margin:14px 0 0;font-size:14px;color:var(--g3)}.msg b{color:var(--ink)}.msg .ng{color:var(--red)}
+.tw{overflow-x:auto;border-top:1px solid var(--ink);margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}th small{display:block;color:var(--g3);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.on td{background:var(--soft);font-weight:700}td.ng{color:var(--g1)}
+.f{margin-top:24px;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:13px;color:var(--g3)}.f b{color:var(--ink);font-weight:500}.f ul{margin:6px 0 0;padding-left:18px}
+.add{margin:16px 0 0;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}.add:hover{background:var(--soft)}
+footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(3){padding-left:0;border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--line)}.sum dd{font-size:22px}.box{width:140px}}
+@media print{@page{margin:12mm}.add,.bn,footer{display:none !important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}.wrap{padding:0;max-width:none}.head{padding:8px 0 12px}.sum,.f,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="MAM TOOLS"><svg viewBox="0 0 204 40" aria-hidden="true">
+    <polygon points="0,40 0,0 6,0 28,24 50,0 56,0 56,40 50,40 50,11 28,35 6,11 6,40" fill="#0B0B0C"/>
+    <polygon points="74,40 98,0 106,0 130,40 122,40 102,8 82,40" fill="#E3262F"/>
+    <polygon points="148,40 148,0 154,0 176,24 198,0 204,0 204,40 198,40 198,11 176,35 154,11 154,40" fill="#0B0B0C"/></svg><span>TOOLS</span></a>
+  <div class="product">Vacuum Pad</div>
+</div></header>
+<main class="wrap">
+  <div class="head"><h1>진공 패드 흡착력 계산기</h1><p>들어 올릴 무게와 패드 개수, 진공 압력을 넣으면 패드 1개가 내야 할 힘과 필요한 패드 지름이 나옵니다.</p></div>
+  <div class="dimhead"><b>INPUT</b><i></i></div>
+  <div class="cond">
+    <div><label for="kg">공작물 무게</label><div class="box"><input id="kg" inputmode="decimal" value="5"><span>kg</span></div></div>
+    <div><label for="cnt">패드 수</label><div class="box"><input id="cnt" inputmode="decimal" value="4"><span>개</span></div></div>
+    <div><label for="kPa">진공 압력</label><div class="box"><input id="kPa" inputmode="decimal" value="60"><span>−kPa</span></div></div>
+    <div><label for="dir">드는 방향</label><select id="dir"></select></div>
+    <div><label for="acc">위로 가속도</label><div class="box"><input id="acc" inputmode="decimal" value="0"><span>m/s²</span></div></div>
+    <div><label for="sf">안전율 (비우면 기본)</label><div class="box"><input id="sf" inputmode="decimal" value=""><span>배</span></div></div>
+  </div>
+  <div class="dimhead"><b>RESULT</b><i></i></div>
+  <dl class="sum">
+    <div><dt>패드 1개 필요 힘</dt><dd id="need">–<small>N</small></dd></div>
+    <div><dt>최소 지름</dt><dd id="dmin">–<small>mm</small></dd></div>
+    <div><dt>추천 지름</dt><dd id="pick">–<small>mm</small></dd></div>
+    <div><dt>실제 안전율</dt><dd id="sfr">–<small>배</small></dd></div>
+  </dl>
+  <p class="msg" id="msg"></p>
+  <div class="tw"><table>
+    <thead><tr><th>패드 지름<small>mm</small></th><th>면적<small>mm²</small></th><th>이론 흡착력<small>N</small></th><th>이론 흡착력<small>kgf</small></th><th>패드 수 합계<small>N</small></th><th>실제 안전율<small>배</small></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="add" id="pdf" type="button">인쇄 · PDF</button>
+  <div class="f"><b>계산식</b><ul>
+    <li>이론 흡착력 W(N) = 진공 압력(kPa) × 패드 면적(mm²) ÷ 1000, 패드 면적 = π/4 × 지름²</li>
+    <li>패드 1개 필요 힘 = 무게 × (9.81 + 위로 가속도) × 안전율 ÷ 패드 수</li>
+    <li>안전율 기본값: 눕혀서 위로 들기 4배, 세워서 옆면 잡기 8배 (옆면은 마찰로만 버티므로)</li>
+  </ul><b style="display:block;margin-top:10px">가정과 한계</b><ul>
+    <li>이론값은 패드 바깥지름 전체에 진공이 걸린다고 본 값입니다. 벨로즈형·스펀지형은 실제 흡착 면적이 더 작으니 제조사의 유효 지름으로 다시 봅니다</li>
+    <li>골판지·주물·구멍 뚫린 판처럼 새는 공작물은 진공이 −60 kPa까지 안 올라갑니다. 진공 압력을 −20~−40 kPa로 낮춰 넣어 보세요</li>
+    <li>패드가 무게 중심에서 멀거나 공작물이 휘면 한쪽 패드가 먼저 떨어집니다. 패드는 무게 중심 둘레에 고르게 둡니다</li>
+    <li>옆으로 빠르게 옮길 때의 관성력은 넣지 않았습니다. 수평 가속이 크면 안전율을 더 잡으세요</li>
+  </ul></div>
+</main>
+<!-- 배너: 파츠 라이브러리 · 전자책 -->
+<div class="wrap bn" style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px"><a href="https://mam-tools.com/" target="_blank" rel="noopener"><img src="../banner/parts.png" alt="MAM 파츠 라이브러리 규격품 11,103개 치수·도면·DXF" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px;border:1px solid #E3E4E6"></a><a href="https://kmong.com/gig/863093" target="_blank" rel="noopener"><img src="../banner/book.png" alt="내 AI 직원들을 뾰족하게 만드는 법" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px"></a></div>
+<footer><div class="wrap">
+  <a href="../">MAM TOOLS 무료 계산기</a> · <a href="../bolt/">볼트 조임 토크 계산기</a> · <a href="../beam/">보 처짐 계산기</a> · <a href="../cylinder/">실린더 간편 선정기</a> · <a href="../fit/">끼워맞춤 공차 계산기</a> · <a href="../weight/">무게 계산기</a> · <a href="https://mam-tools.com/">MAM 파츠 라이브러리</a>
+  <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
+</div></footer>
+<script src="calc.js"></script>
+<script>document.getElementById('pdf').addEventListener('click', function () { window.print(); });</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'mamVacuumCalc', DEF = {"kg":5,"cnt":4,"kPa":60,"dir":"flat","acc":0,"sf":""};
+  var st; try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = Object.assign({}, DEF); }
+  var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  var setv = function (id, v, d) { $(id).firstChild.nodeValue = fmt(v, d); };
+  var fill = function (id, o, name) { $(id).innerHTML = Object.keys(o).map(function (k) { return '<option value="' + k + '">' + (name ? o[k][name] : o[k]) + '</option>'; }).join(''); };
+  var bind = function () { Object.keys(DEF).forEach(function (k) { var el = $(k); if (!el) return; if (el.type === 'checkbox') el.checked = !!st[k]; else el.value = st[k];
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', function () { st[k] = el.type === 'checkbox' ? el.checked : el.value; run(); }); }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  var C = VacuumCalc;
+  fill('dir', C.DIRS, 'name');
+  function run() {
+    var R = C.compute(st);
+    if (R.err) { ['need', 'dmin', 'pick', 'sfr'].forEach(function (k) { setv(k, NaN); }); $('msg').innerHTML = '<span class="ng">' + R.err + '</span>'; $('rows').innerHTML = ''; return save(); }
+    var p = R.rows.filter(function (x) { return x.D === R.pick; })[0];
+    setv('need', R.need, 1); setv('dmin', R.Dmin, 1); setv('pick', R.pick || NaN, 0); setv('sfr', p ? p.sfReal : NaN, 1);
+    $('msg').innerHTML = R.pick ? '<b>Ø' + R.pick + ' × ' + st.cnt + '개</b> · 안전율 ' + R.sf + '배 기준. 회색 줄은 힘이 모자라는 지름입니다.' : '<span class="ng">Ø125로도 모자랍니다. 패드 수를 늘리세요.</span>';
+    var cnt = Math.round(Number(st.cnt));
+    $('rows').innerHTML = R.rows.map(function (x) { var c = x.D === R.pick ? ' class="on"' : ''; var g = x.ok ? '' : ' class="ng"'; return '<tr' + c + '><td' + g + '>Ø' + x.D + '</td><td' + g + '>' + fmt(Math.PI / 4 * x.D * x.D, 0) + '</td><td' + g + '>' + fmt(x.f, 1) + '</td><td' + g + '>' + fmt(x.kgf, 2) + '</td><td' + g + '>' + fmt(x.f * cnt, 0) + '</td><td' + g + '>' + fmt(x.sfReal, 1) + '</td></tr>'; }).join('');
+    save();
+  }
+  bind(); run();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c10ba9facabe41cf8819553090c0058b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보 처짐 계산기 (외팔보·양끝 받침, 각파이프·파이프·환봉·평철) | MAM TOOLS</title>
+<meta name="description" content="외팔보·양끝 받침·양끝 고정 보의 최대 처짐(mm)과 굽힘 응력을 계산합니다. 각파이프·파이프·환봉·평철·형강, 강·스테인리스·알루미늄, 자중 포함. 무료 · 설치 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보 처짐 계산기 | MAM TOOLS">
+<meta property="og:description" content="프레임·브래킷 처짐(mm)과 굽힘 응력. 각파이프·환봉·평철, 자중 포함. 무료 · 설치 없음">
+<meta property="og:url" content="https://mam-tools.com/calc/beam/">
+<link rel="canonical" href="https://mam-tools.com/calc/beam/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30 Q50 4 92 30 Q50 14 8 30 Z' fill='%23E3262F'/%3E%3Cpolygon points='22,92 22,36 29,36 50,62 71,36 78,36 78,92 71,92 71,49 50,75 29,49 29,92' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--red:#E3262F;--g1:#C4C6CA;--g3:#5E6166;--line:#E3E4E6;--soft:#F4F5F6;--en:'Michroma','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--ink)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:inherit}.brand svg{height:20px}.brand span{font-family:var(--en);font-size:9px;letter-spacing:.5em;color:var(--g3)}
+.product{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--g3);text-transform:uppercase}
+.head{padding:40px 0 24px}h1{margin:0;font-size:30px}.head p{margin:8px 0 0;color:var(--g3)}
+.dimhead{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.dimhead b{font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.3em;color:var(--g3)}
+.dimhead i{flex:1;height:9px;border-left:1px solid #8A8D93;border-right:1px solid #8A8D93;position:relative}.dimhead i::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--g1)}
+.cond{display:flex;gap:16px 20px;flex-wrap:wrap;margin-bottom:26px;align-items:flex-end}
+.cond label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}.cond .hid{display:none}
+.box{display:flex;align-items:center;border:1px solid var(--g1);border-radius:4px;background:#fff;width:150px}.box:focus-within{border-color:var(--ink)}
+.box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 12px}.box span{padding:0 12px 0 4px;color:var(--g3);font-size:14px;white-space:nowrap}
+.cond select{font:inherit;font-size:15px;padding:11px 10px;border:1px solid var(--g1);border-radius:4px;background:#fff;min-width:150px}.cond select:focus{outline:0;border-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:46px}.chk input{width:18px;height:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.sum div{padding:18px 0}.sum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sum dt{font-size:13px;color:var(--g3)}.sum dd{margin:6px 0 0;font-family:var(--en);font-size:26px;white-space:nowrap}.sum dd small{font-family:var(--kr);font-size:14px;color:var(--g3);margin-left:4px}
+.msg{margin:14px 0 0;font-size:14px;color:var(--g3)}.msg b{color:var(--ink)}.msg .ng{color:var(--red)}
+.tw{overflow-x:auto;border-top:1px solid var(--ink);margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}th small{display:block;color:var(--g3);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.on td{background:var(--soft);font-weight:700}td.ng{color:var(--g1)}
+.f{margin-top:24px;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:13px;color:var(--g3)}.f b{color:var(--ink);font-weight:500}.f ul{margin:6px 0 0;padding-left:18px}
+.add{margin:16px 0 0;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}.add:hover{background:var(--soft)}
+footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(3){padding-left:0;border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--line)}.sum dd{font-size:22px}.box{width:140px}}
+@media print{@page{margin:12mm}.add,.bn,footer{display:none !important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}.wrap{padding:0;max-width:none}.head{padding:8px 0 12px}.sum,.f,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="MAM TOOLS"><svg viewBox="0 0 204 40" aria-hidden="true">
+    <polygon points="0,40 0,0 6,0 28,24 50,0 56,0 56,40 50,40 50,11 28,35 6,11 6,40" fill="#0B0B0C"/>
+    <polygon points="74,40 98,0 106,0 130,40 122,40 102,8 82,40" fill="#E3262F"/>
+    <polygon points="148,40 148,0 154,0 176,24 198,0 204,0 204,40 198,40 198,11 176,35 154,11 154,40" fill="#0B0B0C"/></svg><span>TOOLS</span></a>
+  <div class="product">Beam Deflection</div>
+</div></header>
+<main class="wrap">
+  <div class="head"><h1>보 처짐 계산기</h1><p>프레임이나 브래킷이 얼마나 처지는지, 굽힘 응력이 얼마인지 봅니다. 하중은 무게(kg)로 넣습니다.</p></div>
+  <div class="dimhead"><b>INPUT</b><i></i></div>
+  <div class="cond">
+    <div><label for="cs">지지 방식</label><select id="cs"></select></div>
+    <div><label for="L">길이 L</label><div class="box"><input id="L" inputmode="decimal" value="1000"><span>mm</span></div></div>
+    <div><label for="kg">하중</label><div class="box"><input id="kg" inputmode="decimal" value="20"><span>kg</span></div></div>
+    <div><label for="shape">단면</label><select id="shape"></select></div>
+    <div><label for="mat">재질</label><select id="mat"></select></div>
+    <div id="w_b"><label for="b">폭</label><div class="box"><input id="b" inputmode="decimal" value="50"><span>mm</span></div></div>
+    <div id="w_h"><label for="h">높이</label><div class="box"><input id="h" inputmode="decimal" value="50"><span>mm</span></div></div>
+    <div id="w_t"><label for="t">두께</label><div class="box"><input id="t" inputmode="decimal" value="2.3"><span>mm</span></div></div>
+    <div id="w_I"><label for="I">I</label><div class="box"><input id="I" inputmode="decimal" value="16"><span>cm⁴</span></div></div>
+    <div id="w_Z"><label for="Z">Z</label><div class="box"><input id="Z" inputmode="decimal" value="6.4"><span>cm³</span></div></div>
+    <div id="w_A"><label for="A">단면적</label><div class="box"><input id="A" inputmode="decimal" value="4.3"><span>cm²</span></div></div>
+    <div><label class="chk"><input type="checkbox" id="self"> 자중 포함</label></div>
+  </div>
+  <div class="dimhead"><b>RESULT</b><i></i></div>
+  <dl class="sum">
+    <div><dt>최대 처짐</dt><dd id="d">–<small>mm</small></dd></div>
+    <div><dt>처짐 비율 L ÷ 처짐</dt><dd id="r">–<small></small></dd></div>
+    <div><dt>굽힘 응력</dt><dd id="s">–<small>N/mm²</small></dd></div>
+    <div><dt>항복까지 여유</dt><dd id="sf">–<small>배</small></dd></div>
+  </dl>
+  <p class="msg" id="msg"></p>
+  <div class="tw"><table>
+    <thead><tr><th>항목</th><th>값</th><th style="text-align:left">메모</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="add" id="pdf" type="button">인쇄 · PDF</button>
+  <div class="f"><b>계산식 (하중 방향 = 높이 방향)</b><ul>
+    <li>외팔보: 끝 하중 δ = PL³/3EI, M = PL · 고른 하중 δ = wL⁴/8EI, M = wL²/2</li>
+    <li>양끝 받침: 가운데 하중 δ = PL³/48EI, M = PL/4 · 고른 하중 δ = 5wL⁴/384EI, M = wL²/8</li>
+    <li>양끝 고정: 가운데 하중 δ = PL³/192EI, M = PL/8 · 고른 하중 δ = wL⁴/384EI, M = wL²/12</li>
+    <li>굽힘 응력 σ = M / Z. 각파이프 I = (BH³ − bh³)/12, 파이프 I = π(D⁴ − d⁴)/64, 환봉 I = πd⁴/64, 직사각 I = bh³/12</li>
+    <li>"고르게 하중"의 하중은 보 전체에 실린 무게 합계입니다. 자중을 켜면 보 자체 무게를 고른 하중으로 더합니다</li>
+  </ul><b style="display:block;margin-top:10px">가정과 한계</b><ul>
+    <li>각파이프는 모서리 R을 무시해 카탈로그 값보다 I가 몇 % 크게 나옵니다. 형강·프로파일은 카탈로그의 I·Z를 "직접 입력"에 넣으세요</li>
+    <li>"고정"은 움직이지도 돌지도 않는 끝입니다. 볼트 몇 개로 잡은 실제 끝은 그 사이라서, 양끝 받침 값을 안전 쪽으로 봅니다</li>
+    <li>처짐이 작고 재료가 탄성 범위라는 가정의 공식입니다. 비틀림, 국부 좌굴, 용접부, 피로는 보지 않습니다</li>
+    <li>재질 값: <span id="src"></span></li>
+  </ul></div>
+</main>
+<!-- 배너: 파츠 라이브러리 · 전자책 -->
+<div class="wrap bn" style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px"><a href="https://mam-tools.com/" target="_blank" rel="noopener"><img src="../banner/parts.png" alt="MAM 파츠 라이브러리 규격품 11,103개 치수·도면·DXF" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px;border:1px solid #E3E4E6"></a><a href="https://kmong.com/gig/863093" target="_blank" rel="noopener"><img src="../banner/book.png" alt="내 AI 직원들을 뾰족하게 만드는 법" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px"></a></div>
+<footer><div class="wrap">
+  <a href="../">MAM TOOLS 무료 계산기</a> · <a href="../bolt/">볼트 조임 토크 계산기</a> · <a href="../vacuum/">진공 패드 흡착력 계산기</a> · <a href="../cylinder/">실린더 간편 선정기</a> · <a href="../fit/">끼워맞춤 공차 계산기</a> · <a href="../weight/">무게 계산기</a> · <a href="https://mam-tools.com/">MAM 파츠 라이브러리</a>
+  <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
+</div></footer>
+<script src="calc.js"></script>
+<script>document.getElementById('pdf').addEventListener('click', function () { window.print(); });</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'mamBeamCalc', DEF = {"cs":"cant_p","L":1000,"kg":20,"shape":"sqpipe","mat":"steel","b":50,"h":50,"t":2.3,"I":16,"Z":6.4,"A":4.3,"self":false};
+  var st; try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = Object.assign({}, DEF); }
+  var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  var setv = function (id, v, d) { $(id).firstChild.nodeValue = fmt(v, d); };
+  var fill = function (id, o, name) { $(id).innerHTML = Object.keys(o).map(function (k) { return '<option value="' + k + '">' + (name ? o[k][name] : o[k]) + '</option>'; }).join(''); };
+  var bind = function () { Object.keys(DEF).forEach(function (k) { var el = $(k); if (!el) return; if (el.type === 'checkbox') el.checked = !!st[k]; else el.value = st[k];
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', function () { st[k] = el.type === 'checkbox' ? el.checked : el.value; run(); }); }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  var C = BeamCalc;
+  fill('cs', C.CASES, 'name'); fill('shape', C.SHAPES, 'name'); fill('mat', C.MATS, 'name');
+  function run() {
+    var S = C.SHAPES[st.shape] || C.SHAPES.sqpipe;
+    ['b', 'h', 't', 'I', 'Z', 'A'].forEach(function (k) { var w = $('w_' + k), on = S.use.indexOf(k) >= 0; w.className = on ? '' : 'hid'; if (on) w.querySelector('label').textContent = S.lab[k].replace(/ c.+$/, ''); });
+    var R = C.compute(st), M = C.MATS[st.mat] || C.MATS.steel;
+    if (R.err) { ['d', 'r', 's', 'sf'].forEach(function (k) { setv(k, NaN); }); $('msg').innerHTML = '<span class="ng">' + R.err + '</span>'; $('rows').innerHTML = ''; return save(); }
+    setv('d', R.delta, R.delta < 1 ? 3 : 2); setv('r', R.ratio, 0); setv('s', R.sigma, 1); setv('sf', R.sf, 1);
+    $('msg').innerHTML = R.sf < 1.5 ? '<span class="ng">굽힘 응력이 항복점에 가깝습니다. 단면을 키우거나 받침을 더하세요.</span>' : (R.ratio < 500 ? '처짐이 길이의 1/500보다 큽니다. 위치 정밀도가 필요한 곳이면 단면을 키우세요.' : '처짐 비율이 클수록 단단합니다. 기준은 용도마다 다르므로 아래 메모를 참고하세요.');
+    var tr = function (a, b, c) { return '<tr><td>' + a + '</td><td>' + b + '</td><td style="text-align:left;white-space:normal;color:#5E6166">' + (c || '') + '</td></tr>'; };
+    $('rows').innerHTML = tr('단면 2차 모멘트 I', fmt(R.I / 1e4, 2) + ' cm⁴', '처짐을 정함. 높이의 3제곱에 비례') + tr('단면 계수 Z', fmt(R.Z / 1e3, 2) + ' cm³', '응력을 정함') + tr('단면적', fmt(R.A / 100, 2) + ' cm²') +
+      tr('최대 굽힘 모멘트', fmt(R.M / 1000, 1) + ' N·m') + tr('하중에 의한 처짐', fmt(R.dLoad, 3) + ' mm') + (st.self ? tr('자중 ' + fmt(R.selfKg, 2) + ' kg에 의한 처짐', fmt(R.dSelf, 3) + ' mm') : '') +
+      tr('항복점 (참고)', M.ys + ' N/mm²', '여유 = 항복점 ÷ 굽힘 응력') + tr('처짐 기준 (참고)', 'L/500 · L/1000', '일반 프레임은 L/500 안팎, 정밀 위치가 걸리는 곳은 L/1000 이하나 절대값(예: 0.05 mm)으로 봅니다');
+    $('src').textContent = M.src; save();
+  }
+  bind(); run();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c10ba9facabe41cf8819553090c0058b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
