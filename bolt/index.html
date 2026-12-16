@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>볼트 조임 토크·축력 계산기 (M3~M30, 8.8·10.9·12.9) | MAM TOOLS</title>
+<meta name="description" content="볼트 호칭·강도 구분·마찰 계수로 조임 토크(N·m)와 축력(kN)을 계산합니다. M3~M30 전체 토크표, 계산식과 가정 포함. 무료 · 설치 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="볼트 조임 토크 계산기 | MAM TOOLS">
+<meta property="og:description" content="호칭·강도 구분·마찰로 조임 토크와 축력. M3~M30 토크표. 무료 · 설치 없음">
+<meta property="og:url" content="https://mam-tools.com/calc/bolt/">
+<link rel="canonical" href="https://mam-tools.com/calc/bolt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 30 Q50 4 92 30 Q50 14 8 30 Z' fill='%23E3262F'/%3E%3Cpolygon points='22,92 22,36 29,36 50,62 71,36 78,36 78,92 71,92 71,49 50,75 29,49 29,92' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--red:#E3262F;--g1:#C4C6CA;--g3:#5E6166;--line:#E3E4E6;--soft:#F4F5F6;--en:'Michroma','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Malgun Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--ink)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:inherit}.brand svg{height:20px}.brand span{font-family:var(--en);font-size:9px;letter-spacing:.5em;color:var(--g3)}
+.product{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--g3);text-transform:uppercase}
+.head{padding:40px 0 24px}h1{margin:0;font-size:30px}.head p{margin:8px 0 0;color:var(--g3)}
+.dimhead{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.dimhead b{font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.3em;color:var(--g3)}
+.dimhead i{flex:1;height:9px;border-left:1px solid #8A8D93;border-right:1px solid #8A8D93;position:relative}.dimhead i::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--g1)}
+.cond{display:flex;gap:16px 20px;flex-wrap:wrap;margin-bottom:26px;align-items:flex-end}
+.cond label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}.cond .hid{display:none}
+.box{display:flex;align-items:center;border:1px solid var(--g1);border-radius:4px;background:#fff;width:150px}.box:focus-within{border-color:var(--ink)}
+.box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 12px}.box span{padding:0 12px 0 4px;color:var(--g3);font-size:14px;white-space:nowrap}
+.cond select{font:inherit;font-size:15px;padding:11px 10px;border:1px solid var(--g1);border-radius:4px;background:#fff;min-width:150px}.cond select:focus{outline:0;border-color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:46px}.chk input{width:18px;height:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.sum div{padding:18px 0}.sum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sum dt{font-size:13px;color:var(--g3)}.sum dd{margin:6px 0 0;font-family:var(--en);font-size:26px;white-space:nowrap}.sum dd small{font-family:var(--kr);font-size:14px;color:var(--g3);margin-left:4px}
+.msg{margin:14px 0 0;font-size:14px;color:var(--g3)}.msg b{color:var(--ink)}.msg .ng{color:var(--red)}
+.tw{overflow-x:auto;border-top:1px solid var(--ink);margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}th small{display:block;color:var(--g3);font-weight:400;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.on td{background:var(--soft);font-weight:700}td.ng{color:var(--g1)}
+.f{margin-top:24px;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:13px;color:var(--g3)}.f b{color:var(--ink);font-weight:500}.f ul{margin:6px 0 0;padding-left:18px}
+.add{margin:16px 0 0;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}.add:hover{background:var(--soft)}
+footer{border-top:1px solid var(--ink);margin-top:36px;padding:22px 0 40px;font-size:13px;color:var(--g3)}footer a{color:inherit}footer .sig{font-family:var(--en);font-size:9px;letter-spacing:.3em;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 16px}h1{font-size:24px}.product{display:none}.sum{grid-template-columns:1fr 1fr}.sum div:nth-child(3){padding-left:0;border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--line)}.sum dd{font-size:22px}.box{width:140px}}
+@media print{@page{margin:12mm}.add,.bn,footer{display:none !important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}.wrap{padding:0;max-width:none}.head{padding:8px 0 12px}.sum,.f,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="MAM TOOLS"><svg viewBox="0 0 204 40" aria-hidden="true">
+    <polygon points="0,40 0,0 6,0 28,24 50,0 56,0 56,40 50,40 50,11 28,35 6,11 6,40" fill="#0B0B0C"/>
+    <polygon points="74,40 98,0 106,0 130,40 122,40 102,8 82,40" fill="#E3262F"/>
+    <polygon points="148,40 148,0 154,0 176,24 198,0 204,0 204,40 198,40 198,11 176,35 154,11 154,40" fill="#0B0B0C"/></svg><span>TOOLS</span></a>
+  <div class="product">Bolt Torque</div>
+</div></header>
+<main class="wrap">
+  <div class="head"><h1>볼트 조임 토크 계산기</h1><p>호칭과 강도 구분, 나사의 윤활 상태를 고르면 목표 축력과 그 축력을 내는 조임 토크가 나옵니다.</p></div>
+  <div class="dimhead"><b>INPUT</b><i></i></div>
+  <div class="cond">
+    <div><label for="m">호칭</label><select id="m"></select></div>
+    <div><label for="grade">강도 구분</label><select id="grade"></select></div>
+    <div><label for="mu">마찰 계수 μ</label><select id="mu"></select></div>
+    <div><label for="use">축력 이용률</label><div class="box"><input id="use" inputmode="decimal" value="70"><span>% 항복점</span></div></div>
+  </div>
+  <div class="dimhead"><b>RESULT</b><i></i></div>
+  <dl class="sum">
+    <div><dt>조임 토크</dt><dd id="T">–<small>N·m</small></dd></div>
+    <div><dt>축력</dt><dd id="F">–<small>kN</small></dd></div>
+    <div><dt>축력</dt><dd id="Fk">–<small>kgf</small></dd></div>
+    <div><dt>토크 계수 K</dt><dd id="K">–<small></small></dd></div>
+  </dl>
+  <p class="msg" id="msg"></p>
+  <div class="tw"><table>
+    <thead><tr><th>호칭</th><th>피치<small>mm</small></th><th>유효 단면적<small>mm²</small></th><th>축력<small>kN</small></th><th>조임 토크<small>N·m</small></th><th>조임 토크<small>kgf·cm</small></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="add" id="pdf" type="button">인쇄 · PDF</button>
+  <div class="f"><b>계산식</b><ul>
+    <li>목표 축력 F = 이용률 × 항복점(0.2% 내력) × 유효 단면적 As</li>
+    <li>조임 토크 T = F × (0.16 P + 0.58 μ d₂ + μ D<sub>km</sub> ÷ 2) — 앞에서부터 나사 경사, 나사면 마찰, 자리면 마찰</li>
+    <li>d₂ = d − 0.6495 P (유효 지름), D<sub>km</sub> = (자리 바깥지름 + 볼트 구멍) ÷ 2, 볼트 구멍은 ISO 273 중급</li>
+    <li>토크 계수 K = T ÷ (F × d). 흔히 쓰는 간이식 T = 0.2 × F × d 의 0.2가 이 값입니다</li>
+  </ul><b style="display:block;margin-top:10px">가정과 한계</b><ul>
+    <li>나사면과 자리면의 마찰 계수를 같은 값으로 봅니다. 실제 마찰은 표면처리·윤활·재사용 여부로 ±30% 넘게 달라질 수 있습니다</li>
+    <li>이용률 70%는 축 방향 응력만 본 값입니다. 조일 때 생기는 비틀림 응력까지 합치면 항복점에 더 가까워지므로, 마찰이 작은(윤활) 조건에서 이용률을 크게 잡지 마세요</li>
+    <li>암나사 쪽(알루미늄·주철 탭)이 약하면 볼트 등급보다 탭 깊이와 암나사 강도가 먼저 정합니다</li>
+    <li>항복점: <span id="src"></span>. 실제 체결 토크는 볼트 제조사와 사내 기준을 우선하세요</li>
+  </ul></div>
+</main>
+<!-- 배너: 파츠 라이브러리 · 전자책 -->
+<div class="wrap bn" style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px"><a href="https://mam-tools.com/" target="_blank" rel="noopener"><img src="../banner/parts.png" alt="MAM 파츠 라이브러리 규격품 11,103개 치수·도면·DXF" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px;border:1px solid #E3E4E6"></a><a href="https://kmong.com/gig/863093" target="_blank" rel="noopener"><img src="../banner/book.png" alt="내 AI 직원들을 뾰족하게 만드는 법" style="display:block;width:100%;aspect-ratio:1600/540;object-fit:cover;border-radius:8px"></a></div>
+<footer><div class="wrap">
+  <a href="../">MAM TOOLS 무료 계산기</a> · <a href="../beam/">보 처짐 계산기</a> · <a href="../vacuum/">진공 패드 흡착력 계산기</a> · <a href="../cylinder/">실린더 간편 선정기</a> · <a href="../fit/">끼워맞춤 공차 계산기</a> · <a href="../weight/">무게 계산기</a> · <a href="https://mam-tools.com/">MAM 파츠 라이브러리</a>
+  <div class="sig">MAM TOOLS · 맘에 드는 설계 도구</div>
+</div></footer>
+<script src="calc.js"></script>
+<script>document.getElementById('pdf').addEventListener('click', function () { window.print(); });</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, KEY = 'mamBoltCalc', DEF = {"m":"M8","grade":"12.9","mu":"0.14","use":70};
+  var st; try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { st = Object.assign({}, DEF); }
+  var fmt = function (v, d) { return isFinite(v) ? v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  var setv = function (id, v, d) { $(id).firstChild.nodeValue = fmt(v, d); };
+  var fill = function (id, o, name) { $(id).innerHTML = Object.keys(o).map(function (k) { return '<option value="' + k + '">' + (name ? o[k][name] : o[k]) + '</option>'; }).join(''); };
+  var bind = function () { Object.keys(DEF).forEach(function (k) { var el = $(k); if (!el) return; if (el.type === 'checkbox') el.checked = !!st[k]; else el.value = st[k];
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', function () { st[k] = el.type === 'checkbox' ? el.checked : el.value; run(); }); }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  var C = BoltCalc;
+  $('m').innerHTML = C.SIZES.map(function (s) { return '<option>' + s.m + '</option>'; }).join('');
+  fill('grade', C.GRADES, 'name'); fill('mu', C.MU);
+  function run() {
+    var R = C.compute(st), s = R.sel;
+    setv('T', s.err ? NaN : s.T, s.T < 10 ? 2 : 1); setv('F', s.err ? NaN : s.F / 1000, 1); setv('Fk', s.err ? NaN : s.F / 9.80665, 0); setv('K', s.err ? NaN : s.K, 3);
+    $('msg').innerHTML = s.err ? '이용률을 1~90%로 넣어 주세요.' : '<b>' + st.m + ' ' + st.grade + '</b> · 항복점 ' + s.ys + ' N/mm² · 볼트 응력 ' + fmt(s.sig, 0) + ' N/mm² · 토크 중 축력을 만드는 몫은 ' + fmt(s.share.pitch * 100, 0) + '%뿐이고, 나머지는 나사면(' + fmt(s.share.thread * 100, 0) + '%)·자리면(' + fmt(s.share.head * 100, 0) + '%) 마찰로 갑니다';
+    $('rows').innerHTML = R.all.map(function (x, i) { var z = C.SIZES[i]; return '<tr' + (z.m === st.m ? ' class="on"' : '') + '><td>' + z.m + '</td><td>' + z.P + '</td><td>' + z.As + '</td><td>' + (x.err ? '–' : fmt(x.F / 1000, 1)) + '</td><td>' + (x.err ? '–' : fmt(x.T, x.T < 10 ? 2 : 1)) + '</td><td>' + (x.err ? '–' : fmt(x.T * 1000 / 98.0665, 0)) + '</td></tr>'; }).join('');
+    $('src').textContent = (C.GRADES[st.grade] || {}).src || ''; save();
+  }
+  bind(); run();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c10ba9facabe41cf8819553090c0058b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
